@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}My Availability{% endblock %}
+
+{% block content %}
+
+<div class="card card-md">
+    <h3>My Availability</h3>
+
+    <div style="text-align:center;">
+        <a href="{% url 'add_availability' %}" class="add-btn">Add Availability</a>
+    </div>
+
+    <ul class="availability-list">
+        {% for av in availabilities %}
+            <li>
+                <span>{{ av.day }}</span>
+                <span>{{ av.start_time }} - {{ av.end_time }}</span>
+            </li>
+        {% empty %}
+            <li class="empty">No availability added</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

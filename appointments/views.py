@@ -12,6 +12,17 @@ def is_doctor(user):
     return user.profile.role == "doctor"
 
 
+@login_required
+def list_doctors(request):
+    """List all doctors for patients to browse and select"""
+    if not is_patient(request.user):
+        return redirect('dashboard')
+    
+    doctors = User.objects.filter(profile__role='doctor')
+    return render(request, 'doctor_list.html', {
+        'doctors': doctors
+    })
+
 
 @login_required
 def book_appointment(request, doctor_id):

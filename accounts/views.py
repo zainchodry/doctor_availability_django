@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
-from . models import *
-from . forms import *
+from .models import *
+from .forms import *
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.views import View
@@ -9,26 +9,17 @@ from django.contrib.auth import logout as auth_lohout
 class RegisterView(View):
     def get(self, request):
         form = RegisterForm()
-        context = {
-            "form":form
-        }
+        context = {"form": form}
         return render(request, "register.html", context)
-    
+
     def post(self, request):
-        if request.method == 'POST':
-            form = RegisterForm(request.POST)
-            if form.is_valid():
-                form.save()
-                messages.success(request, "Account Were Created Successfully")
-                return redirect('login')
-        form = RegisterForm()
-        context = {
-            "form":form
-        }
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Account Was Created Successfully")
+            return redirect('login')
+        context = {"form": form}
         return render(request, "register.html", context)
-    
-def profile(request):
-    return render(request, "profile.html")
 
 @login_required
 def logout(request):
@@ -38,7 +29,7 @@ def logout(request):
 
 @login_required
 def profile_view(request):
-    return render(request, 'accounts/profile.html')
+    return render(request, 'profile.html')
 
 @login_required
 def profile_edit(request):
@@ -57,7 +48,16 @@ def profile_edit(request):
         u_form = UserUpdateForm(instance=request.user)
         p_form = ProfileUpdateForm(instance=request.user.profile)
 
-    return render(request, 'profile_edit.html', {
-        'u_form': u_form,
-        'p_form': p_form
-    })
+    return render(
+        request,
+        'profile_edit.html',
+        {
+            'u_form': u_form,
+            'p_form': p_form,
+        },
+    )
+
+
+@login_required
+def dashboard(request):
+    return render(request, "dashboard.html")

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Doctor Appointment System{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="{% url 'dashboard' %}">Home</a>
+
+      {% if user.is_authenticated %} {% if user.profile.role == "doctor" %}
+      <a href="{% url 'doctor_dashboard' %}">Doctor Dashboard</a>
+      <a href="{% url 'availability_list' %}">My Availability</a>
+      <a href="{% url 'doctor_appointments' %}">Appointments</a>
+      <a href="{% url 'profile' %}">Profile</a>
+
+      {% elif user.profile.role == "patient" %}
+      <a href="{% url 'list_doctors' %}">Browse Doctors</a>
+      <a href="{% url 'patient_appointments' %}">My Appointments</a>
+      <a href="{% url 'profile' %}">Profile</a>
+
+      {% endif %} {% if user.is_staff %}
+      <a href="/admin/">Admin Panel</a>
+      {% endif %}
+
+      <a href="{% url 'logout' %}">Logout</a>
+
+      {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+
+    <!-- MESSAGES -->
+    <div class="container">
+      {% if messages %} {% for message in messages %}
+      <div
+        class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}"
+      >
+        {{ message }}
+        <span
+          class="close-btn"
+          onclick="this.parentElement.style.display='none';"
+          >×</span
+        >
+      </div>
+      {% endfor %} {% endif %} {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

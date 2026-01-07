@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Appointments{% endblock %}
+
+{% block content %}
+
+<div class="card card-lg">
+    <h3>Doctor Appointments</h3>
+
+    <ul class="appointment-list">
+        {% for a in appointments %}
+            <li>
+                <div class="details">
+                    <strong>{{ a.patient.username }}</strong> |
+                    {{ a.date }} {{ a.time }} |
+                    <span class="status {{ a.status }}">{{ a.status }}</span>
+                </div>
+
+                {% if a.status == "pending" %}
+                    <div class="actions">
+                        <a href="{% url 'appointment_action' a.id 'approve' %}" class="approve">Approve</a>
+                        <a href="{% url 'appointment_action' a.id 'reject' %}" class="reject">Reject</a>
+                    </div>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li class="empty">No appointments</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="profile-card">
+    <h2>My Profile</h2>
+
+    {% if request.user.profile.profile_image %}
+        <img src="{{ request.user.profile.profile_image.url }}" alt="Profile Image" class="profile-img">
+    {% endif %}
+
+    <div class="profile-info">
+        <p><strong>Name:</strong> {{ request.user.username }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        <p><strong>Role:</strong> {{ request.user.profile.role|title }}</p>
+        <p><strong>Phone:</strong> {{ request.user.profile.phone }}</p>
+    </div>
+
+    <a href="{% url 'profile_edit' %}" class="edit-btn">Edit Profile</a>
+</div>
+
+{% endblock %}

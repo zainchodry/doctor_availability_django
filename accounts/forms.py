@@ -1,17 +1,55 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from . models import *
+from .models import *
 
 class RegisterForm(UserCreationForm):
-    username = forms.CharField(label='Full-Name', required=True, widget=forms.TextInput(attrs={'class':'form-control'}))
-    email = forms.EmailField(label = 'Email', required = True, widget=forms.EmailInput(attrs={'class':'form-control'}))
-    password1 = forms.CharField(label = 'Password', required=True, widget=forms.PasswordInput(attrs={'class':'form-control'}))
-    password2 = forms.CharField(label='Confirm-Password', required=True, widget=forms.PasswordInput(attrs={'class':'form-control'}))
-    role = forms.ChoiceField(required=True, choices=Profile.Role_choices, widget=forms.Select(attrs={'class':'form-control'}))
+    username = forms.CharField(
+        label='Full-Name',
+        required=True,
+        widget=forms.TextInput(attrs={'class': 'form-control'}),
+    )
+    email = forms.EmailField(
+        label='Email',
+        required=True,
+        widget=forms.EmailInput(attrs={'class': 'form-control'}),
+    )
+    password1 = forms.CharField(
+        label='Password',
+        required=True,
+        widget=forms.PasswordInput(attrs={'class': 'form-control'}),
+    )
+    password2 = forms.CharField(
+        label='Confirm-Password',
+        required=True,
+        widget=forms.PasswordInput(attrs={'class': 'form-control'}),
+    )
+    role = forms.ChoiceField(
+        required=True,
+        choices=Profile.ROLE_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-control'}),
+    )
 
     class Meta:
         model = User
         fields = ['username', 'email', 'password1', 'password2', 'role']
+
+    def save(self, commit=True):
+        """
+        Create the user and ensure the related Profile
+        stores the selected role (doctor / patient).
+        """
+        user = super().save(commit=commit)
+
+        # Ensure there is a profile and update its role
+        try:
+            profile = user.profile
+        except Profile.DoesNotExist:
+            profile = Profile.objects.create(user=user)
+
+        profile.role = self.cleaned_data.get('role', 'patient')
+        profile.save()
+
+        return user
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(label='Email', required=True, widget=forms.EmailInput(attrs={'class':'form-control'}))

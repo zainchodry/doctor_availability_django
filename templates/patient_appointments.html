@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+
+<div class="card card-lg">
+    <h3>My Appointments</h3>
+
+    <ul class="appointment-list">
+        {% for a in appointments %}
+            <li>
+                <div class="details">
+                    <strong>{{ a.doctor.username }}</strong> |
+                    {{ a.date }} {{ a.time }} |
+                    <span class="status {{ a.status }}">{{ a.status }}</span>
+                </div>
+
+                <div class="actions">
+                    {% if a.status == "pending" %}
+                        <a href="{% url 'cancel_appointment' a.id %}" class="cancel-btn">
+                            Cancel
+                        </a>
+                    {% endif %}
+
+                    <!-- Book appointment with same doctor -->
+                    <a href="{% url 'book_appointment' a.doctor.id %}" class="book-btn">
+                        Book Again
+                    </a>
+                </div>
+            </li>
+        {% empty %}
+            <li class="empty">No appointments</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

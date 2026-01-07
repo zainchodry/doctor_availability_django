@@ -1,0 +1,32 @@
+{% extends 'base.html' %} 
+{% block title %}Dashboard{% endblock %} 
+{% block content %}
+<div class="card">
+  <h2>Dashboard</h2>
+
+  <p class="welcome">Welcome <strong>{{ request.user.username }}</strong></p>
+  <p class="role">Role: {{ request.user.profile.role|title }}</p>
+
+  {% if request.user.profile.role == "doctor" %}
+  <a href="{% url 'availability_list' %}" class="action-btn"
+    >Manage Availability</a
+  >
+  <a href="{% url 'doctor_appointments' %}" class="action-btn"
+    >View Appointments</a
+  >
+  {% else %}
+  <a href="{% url 'list_doctors' %}" class="action-btn"
+    >Browse Doctors & Book Appointment</a
+  >
+  <a href="{% url 'patient_appointments' %}" class="action-btn"
+    >My Appointments</a
+  >
+  {% endif %}
+
+  <br />
+
+  <a href="{% url 'profile' %}" class="action-btn">My Profile</a>
+  <a href="{% url 'logout' %}" class="logout">Logout</a>
+</div>
+
+{% endblock content %}
